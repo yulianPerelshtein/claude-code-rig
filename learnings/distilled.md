@@ -270,3 +270,7 @@ A `git push --delete` of a branch that open PRs use as base closed them, even af
 ## 2026-10-04 WSL2-GITHUB-DNS-FLAKE
 
 Under WSL2, `Could not read from remote repository` or gh's `error connecting to api.github.com` is usually a DNS drop, not auth. Run `getent hosts github.com`, retry once, and touch SSH keys only if `ssh -T git@github.com` fails. For an outward write, check whether it landed before retrying.
+
+## 2026-12-20 READ-TOOL-BEFORE-EDIT
+
+Edit and Write track only what the Read tool opened: a Bash `cat`/`sed`/`grep` view does not count, and a file rewritten by a script, `cp`, or a git restore counts as unread again. Newer harness builds waive this for Edit inside the working directory; it still applies outside it and to Write overwriting a file. When the refusal appears, Read a narrow range of the file and retry — do not switch to a `sed -i` rewrite.
